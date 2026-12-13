@@ -1,33 +1,19 @@
-import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "@/lib/firebase";
 import FilteredProductGrid from "@/components/FilteredProductGrid";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
+import { getProductsByCollectionSlug } from "@/lib/productService";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-async function getCategoryProducts(categorySlug: string) {
-  // Capitalize or format the slug to match your Firestore category field (e.g., "jewelry" -> "Jewelry")
-  const formattedCategory = categorySlug.charAt(0).toUpperCase() + categorySlug.slice(1);
-  
-  try {
-    const q = query(collection(db, "products"), where("category", "==", formattedCategory));
-    const querySnapshot = await getDocs(q);
-    const products: any[] = [];
-    querySnapshot.forEach((doc) => {
-      products.push({ id: doc.id, ...doc.data() });
-    });
-    return { products, categoryName: formattedCategory };
-  } catch (error) {
-    console.error("Error fetching category products:", error);
-    return { products: [], categoryName: formattedCategory };
-  }
-}
-
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
-  const { products, categoryName } = await getCategoryProducts(resolvedParams.slug);
+  const categoryName = resolvedParams.slug
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+  const products = await getProductsByCollectionSlug(resolvedParams.slug);
 
   return (
     <div className="w-full bg-brand-black min-h-screen pt-32 pb-24 px-6 md:px-12">

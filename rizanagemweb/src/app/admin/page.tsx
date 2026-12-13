@@ -7,71 +7,24 @@ import { uploadImageToBlob } from "@/actions/upload";
 import { Upload, Plus, CheckCircle, Trash2, ImagePlus, Edit3, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { ALL_BRANDS, PRODUCT_MENU_CATEGORIES } from "@/lib/catalogData";
 
-const brandSuggestions = [
-  "AGTA", "American Mined Collection", "Avalon", "Bonny Doon", "Busch", 
-  "Dedeco", "Dura-Bull", "Durston Rolling Mills", "ET Hydrogen", "Foredom", 
-  "Formlabs", "Fretz", "Friedrich Dick", "GRS", "Jool Tool", "Lampert", 
-  "Legor", "Lindstrom Tools", "Merard", "Neutec", "Nicem", "Nordt", "Orion", 
-  "Paragon", "Raytech", "Rio Grande", "Schultheiss", "Sunshine Polishing Cloths", 
-  "Swanstrom", "Technique", "Thompson Enamel", "Vallorbe", "Wolf Tools", 
-  "Wubbers", "Xuron"
-];
+const brandSuggestions = Array.from(
+  new Set(ALL_BRANDS.map((brand) => brand.name))
+).sort((a, b) => a.localeCompare(b));
 
-const groupedCategories = [
-  {
-    label: "Jewelry",
-    options: [
-      { label: "All Jewelry", value: "jewelry" },
-      { label: "Rings", value: "rings" },
-      { label: "Necklaces", value: "necklaces" },
-    ]
-  },
-  {
-    label: "Gemstones",
-    options: [
-      { label: "All Gemstones", value: "gemstones" },
-    ]
-  },
-  {
-    label: "Tools & Equipment",
-    options: [
-      { label: "Welders", value: "welders" },
-      { label: "Storage & Organizers", value: "storage-organizers" },
-      { label: "Burs & Drills", value: "burs-drills" },
-      { label: "Casting Supplies", value: "casting-supplies" },
-      { label: "Enameling Supplies & Equipment", value: "enameling-supplies" },
-      { label: "Engraving Tools & Equipment", value: "engraving-tools" },
-      { label: "Files", value: "files" },
-      { label: "Flex Shafts & Rotary Tools", value: "flex-shafts" },
-      { label: "Measuring & Testing", value: "measuring-testing" },
-      { label: "Metal Forming", value: "metal-forming" },
-      { label: "Plating Solutions, Supplies & Equipment", value: "plating-solutions" },
-      { label: "Pliers & Cutters", value: "pliers-cutters" },
-      { label: "Polishing & Finishing Tools", value: "polishing-finishing" },
-      { label: "Safety Equipment", value: "safety-equipment" },
-      { label: "Jewelry Saw Blades & Saw Frames", value: "saw-blades-frames" },
-      { label: "Jewelry Soldering Supplies & Equipment", value: "soldering-supplies" },
-      { label: "Stamping Tools for Jewelry", value: "stamping-tools" },
-      { label: "Stone Setting Tools", value: "stone-setting-tools" },
-      { label: "Benches & Accessories", value: "benches-accessories" },
-      { label: "Adhesives", value: "adhesives" },
-      { label: "3D Manufacturing", value: "3d-manufacturing" },
-      { label: "Bead Stringing", value: "bead-stringing" },
-      { label: "Gemstone Testing", value: "gemstone-testing" },
-      { label: "Jewelry Cleaning", value: "jewelry-cleaning" },
-      { label: "Kilns & Furnaces", value: "kilns-furnaces" },
-      { label: "Lapidary Supplies", value: "lapidary-supplies" },
-      { label: "Lighting & Photography", value: "lighting-photography" },
-      { label: "Magnifiers & Optical Gear", value: "magnifiers-optical" },
-      { label: "Mold & Model Making", value: "mold-model-making" },
-      { label: "Tweezers", value: "tweezers" },
-      { label: "Watch Batteries & Tools", value: "watch-batteries" },
-      { label: "Wire Working & Wrapping", value: "wire-working" },
-      { label: "Jewelry Production Equipment", value: "production-equipment" }
-    ]
-  }
-];
+const groupedCategories = PRODUCT_MENU_CATEGORIES.map((category) => ({
+  label: category.name,
+  options: [
+    { label: `All ${category.name}`, value: category.id },
+    ...category.groups.flatMap((group) =>
+      group.items.map((item) => ({
+        label: item.name,
+        value: item.slug,
+      }))
+    ),
+  ],
+}));
 
 // Helper function to generate a random product code
 const generateProductCode = () => "RG-" + Math.floor(100000 + Math.random() * 900000).toString();

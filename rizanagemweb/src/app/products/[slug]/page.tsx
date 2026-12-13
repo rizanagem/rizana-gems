@@ -4,13 +4,19 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-import { 
-  Star, Shield, Truck, RotateCcw, 
-  Minus, Plus, ShoppingBag, MessageCircle
+import {
+  Star,
+  Shield,
+  Truck,
+  RotateCcw,
+  Minus,
+  Plus,
+  ShoppingBag,
+  MessageCircle,
 } from "lucide-react";
-import ProductAccordion from "@/components/ProductAccordion"; 
+import ProductAccordion from "@/components/ProductAccordion";
+import { getProductByIdOrSlug } from "@/lib/productService";
+import { slugify } from "@/lib/catalogData";
 
 export default function ProductPage() {
   const params = useParams();
@@ -27,20 +33,14 @@ export default function ProductPage() {
 
     const fetchProduct = async () => {
       try {
-        const docRef = doc(db, "products", rawSlug);
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          setProduct({ id: docSnap.id, ...data });
-
-          if (data.images && data.images.length > 0) {
-            setActiveImage(data.images[0]);
+        const found = await getProductByIdOrSlug(rawSlug);
+        if (found) {
+          setProduct(found);
+          if (found.images && found.images.length > 0) {
+            setActiveImage(found.images[0]);
           } else {
             setActiveImage("https://placehold.co/800x800/111111/444444?text=No+Image");
           }
-        } else {
-          console.log("No such document!");
         }
       } catch (error) {
         console.error("Error fetching product:", error);
@@ -72,23 +72,25 @@ export default function ProductPage() {
     );
   }
 
-  const images = product.images && product.images.length > 0 
-    ? product.images 
-    : ["https://placehold.co/800x800/111111/444444?text=No+Image"];
+  const images =
+    product.images && product.images.length > 0
+      ? product.images
+      : ["https://placehold.co/800x800/111111/444444?text=No+Image"];
 
-  // Fallback to substring of ID if productCode is missing
   const displayCode = product.productCode || product.id.substring(0, 8).toUpperCase();
 
   return (
     <div className="w-full bg-brand-black min-h-screen pt-28 pb-24 text-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
-        <div className="flex items-center gap-2 font-sans text-xs uppercase tracking-widest text-brand-silver mb-8">
+        <div className="flex items-center gap-2 font-sans text-xs uppercase tracking-widest text-brand-silver mb-8 flex-wrap">
           <Link href="/" className="hover:text-brand-gold transition-colors">Home</Link>
           <span>/</span>
-          <Link href={`/collections/${product.category}`} className="hover:text-brand-gold transition-colors">{product.category}</Link>
+          <Link href={`/collections/${product.category}`} className="hover:text-brand-gold transition-colors">
+            {product.category?.replace(/-/g, " ")}
+          </Link>
           <span>/</span>
-          <span className="text-white truncate max-w-[200px]">{product.title}</span>
+          <span className="text-white truncate max-w-[260px]">{product.title}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-24">
@@ -114,13 +116,22 @@ export default function ProductPage() {
           </div>
 
           <div className="flex flex-col">
-            <div className="inline-block border border-brand-gold/50 text-brand-gold text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-sm mb-6 w-max">
-              Professional Grade
+            <div className="flex items-center gap-3 mb-6 flex-wrap">
+              <div className="inline-block border border-brand-gold/50 text-brand-gold text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-sm">
+                Professional Grade
+              </div>
+              {product.brand && (
+                <Link
+                  href={`/brands/${slugify(product.brand)}`}
+                  className="inline-block border border-neutral-800 hover:border-brand-gold text-brand-silver hover:text-brand-gold text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-sm transition-colors"
+                >
+                  Brand: {product.brand}
+                </Link>
+              )}
             </div>
             
             <h1 className="font-serif text-4xl md:text-5xl mb-3">{product.title}</h1>
             
-            {/* NEW: Display the product code below title */}
             <p className="font-sans text-brand-silver/80 text-[11px] uppercase tracking-widest mb-4">
               Product Code: <span className="text-brand-gold font-mono">{displayCode}</span>
             </p>
