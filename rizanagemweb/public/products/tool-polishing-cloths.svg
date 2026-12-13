@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#221e14"/>
+      <stop offset="55%" stop-color="#0f0f0f"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5df98"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8c6d1f"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3f4f6"/>
+      <stop offset="50%" stop-color="#b8bcc2"/>
+      <stop offset="100%" stop-color="#525760"/>
+    </linearGradient>
+    <linearGradient id="darkMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d2d30"/>
+      <stop offset="100%" stop-color="#141416"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="800" height="800" fill="url(#bgGlow)"/>
+
+  <!-- Subtle Luxury Frame -->
+  <rect x="28" y="28" width="744" height="744" rx="8" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="38" y="38" width="724" height="724" rx="4" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+
+  <!-- Floor Reflection Pedestal -->
+  <ellipse cx="400" cy="545" rx="220" ry="26" fill="#000000" opacity="0.65"/>
+  <ellipse cx="400" cy="540" rx="185" ry="16" fill="url(#goldGrad)" opacity="0.08"/>
+
+  <!-- Top Brand Pill -->
+  <g transform="translate(400, 96)">
+    <text x="0" y="0" text-anchor="middle" fill="#d4af37" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="6" opacity="0.9">SUNSHINE CLOTH</text>
+    <line x1="-60" y1="16" x2="60" y2="16" stroke="url(#goldGrad)" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- Bespoke Product Illustration -->
+  <g filter="url(#softShadow)">
+    
+      <rect x="245" y="255" width="260" height="230" rx="14" fill="url(#goldGrad)" opacity="0.22" stroke="url(#goldGrad)" stroke-width="2"/>
+      <rect x="270" y="275" width="260" height="230" rx="14" fill="url(#darkMetal)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+      <circle cx="400" cy="390" r="52" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+      <path d="M 400 322 L 400 338 M 400 442 L 400 458 M 332 390 L 348 390 M 452 390 L 468 390" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="400" cy="390" r="22" fill="url(#goldGrad)"/>
+    
+  </g>
+
+  <!-- Bottom Product Title Plate -->
+  <g transform="translate(400, 650)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="1">Original Polishing Cloths</text>
+    <text x="0" y="34" text-anchor="middle" fill="#c0c0c0" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3" opacity="0.75">MICRO-ABRASIVE 10-PACK</text>
+    <text x="0" y="68" text-anchor="middle" fill="#d4af37" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="4" opacity="0.65">TARNISH REMOVAL & SHINE</text>
+  </g>
+</svg>

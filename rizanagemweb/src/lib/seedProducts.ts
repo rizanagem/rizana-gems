@@ -17,9 +17,6 @@ export interface CatalogProduct {
   images: string[];
 }
 
-const makeDarkPlaceholder = (label: string) =>
-  `https://placehold.co/800x800/111111/d4af37?text=${encodeURIComponent(label)}`;
-
 export const CURATED_PRODUCTS: CatalogProduct[] = [
   // =========================================================================
   // 1. METALS (5 products)
@@ -42,7 +39,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Dimensions", value: "6 in. × 3 in." },
       { key: "Finish", value: "Mill Finish" },
     ],
-    images: [makeDarkPlaceholder("Argentium 935\nSilver Sheet")],
+    images: ["/products/metal-silver-sheet.jpg"],
   },
   {
     id: "14k-yellow-gold-round-wire-18ga",
@@ -62,7 +59,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Length", value: "1 Foot (30.5 cm)" },
       { key: "Origin", value: "USA" },
     ],
-    images: [makeDarkPlaceholder("14K Yellow Gold\nRound Wire")],
+    images: ["/products/metal-gold-wire.jpg"],
   },
   {
     id: "18k-gold-casting-grain-refined",
@@ -82,7 +79,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Casting Type", value: "Vacuum & Centrifugal" },
       { key: "Form", value: "Refined Shot / Grain" },
     ],
-    images: [makeDarkPlaceholder("18K Yellow Gold\nCasting Grain")],
+    images: ["/products/metal-gold-grain.jpg"],
   },
   {
     id: "silver-wire-solder-kit-easy-med-hard",
@@ -102,7 +99,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Formula", value: "100% Cadmium-Free" },
       { key: "Flow Temp Range", value: "718°C – 788°C" },
     ],
-    images: [makeDarkPlaceholder("Silver Wire\nSolder Kit")],
+    images: ["/products/metal-silver-solder.jpg"],
   },
   {
     id: "platinum-950-ring-sizing-stock",
@@ -122,7 +119,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Length", value: "2 Inches" },
       { key: "Hardness", value: "HV 135 (Vickers)" },
     ],
-    images: [makeDarkPlaceholder("Platinum 950\nSizing Stock")],
+    images: ["/products/metal-silver-sheet.jpg"],
   },
 
   // =========================================================================
@@ -166,7 +163,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Length", value: "20 Inches (50.8 cm)" },
       { key: "Origin", value: "Italy" },
     ],
-    images: [makeDarkPlaceholder("Italian Silver\nBox Chain")],
+    images: ["/products/chain-silver-box.jpg"],
   },
   {
     id: "14k-gold-filled-rope-chain-by-foot",
@@ -186,7 +183,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Length", value: "18 Inches" },
       { key: "Clasp", value: "Spring Ring" },
     ],
-    images: [makeDarkPlaceholder("14/20 Gold-Filled\nRope Chain")],
+    images: ["/products/chain-gold-rope.jpg"],
   },
   {
     id: "18k-white-gold-wheat-chain-18",
@@ -206,7 +203,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Length", value: "18 Inches" },
       { key: "Clasp", value: "Heavy Lobster Clasp" },
     ],
-    images: [makeDarkPlaceholder("18K White Gold\nWheat Chain")],
+    images: ["/products/chain-silver-box.jpg"],
   },
 
   // =========================================================================
@@ -230,7 +227,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Spring Mechanism", value: "Stainless Internal Spring" },
       { key: "Hallmark", value: "Stamped 14K" },
     ],
-    images: [makeDarkPlaceholder("14K Gold\nLobster Clasps")],
+    images: ["/products/finding-gold-clasps.jpg"],
   },
   {
     id: "sterling-silver-heavy-pendant-bails",
@@ -250,7 +247,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Quantity", value: "6 Pieces" },
       { key: "Finish", value: "High Polish" },
     ],
-    images: [makeDarkPlaceholder("Sterling Silver\nEnhancer Bails")],
+    images: ["/products/finding-silver-bails.jpg"],
   },
   {
     id: "14k-white-gold-earring-posts-friction-backs",
@@ -270,7 +267,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Includes", value: "Heavy Friction Backs" },
       { key: "Unit", value: "1 Pair" },
     ],
-    images: [makeDarkPlaceholder("14K White Gold\nStud Findings")],
+    images: ["/products/finding-silver-bails.jpg"],
   },
   {
     id: "sterling-silver-soldered-jump-rings-assortment",
@@ -290,7 +287,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Cut Type", value: "Precision Saw-Cut" },
       { key: "Quantity", value: "200 Pieces" },
     ],
-    images: [makeDarkPlaceholder("Sterling Silver\nJump Rings")],
+    images: ["/products/finding-gold-clasps.jpg"],
   },
 
   // =========================================================================
@@ -398,7 +395,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Stock Finger Size", value: "Size 6.5 (Sizable)" },
       { key: "Shank Width", value: "2.2 mm" },
     ],
-    images: [makeDarkPlaceholder("14K Cathedral\nRing Mounting")],
+    images: ["/products/mounting-ring-solitaire.jpg"],
   },
   {
     id: "platinum-oval-halo-pendant-mounting",
@@ -418,7 +415,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Bail Opening", value: "Fits Chains up to 2.5 mm" },
       { key: "Finish", value: "Rhodium Bright Polish" },
     ],
-    images: [makeDarkPlaceholder("Platinum Halo\nPendant Mounting")],
+    images: ["/products/mounting-halo-pendant.jpg"],
   },
   {
     id: "sterling-silver-cushion-earring-mountings",
@@ -438,7 +435,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Posts", value: "Heavy Friction Posts & Nuts" },
       { key: "Unit", value: "1 Pair" },
     ],
-    images: [makeDarkPlaceholder("Silver Cushion\nEarring Mountings")],
+    images: ["/products/mounting-halo-pendant.jpg"],
   },
 
   // =========================================================================
@@ -482,7 +479,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Cut", value: "Full-Cut Round Brilliant" },
       { key: "Compliance", value: "Kimberley Process Certified" },
     ],
-    images: [makeDarkPlaceholder("Calibrated Natural\nDiamond Melee")],
+    images: ["/products/diamond-melee-parcel.jpg"],
   },
   {
     id: "igi-lab-grown-oval-diamond-1-50ct",
@@ -502,7 +499,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Color / Clarity", value: "E Color / VVS2 Clarity" },
       { key: "Certification", value: "IGI Certified" },
     ],
-    images: [makeDarkPlaceholder("1.50 ct Lab-Grown\nOval Diamond")],
+    images: ["/products/diamond-lab-oval.jpg"],
   },
 
   // =========================================================================
@@ -650,7 +647,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Control", value: "Airtact® Hand Control & Foot Pedal" },
       { key: "Origin", value: "USA" },
     ],
-    images: [makeDarkPlaceholder("GRS GraverMach AT\nEngraving System")],
+    images: ["/products/tool-engraving-system.svg"],
   },
   {
     id: "foredom-sr-series-flex-shaft-kit",
@@ -670,7 +667,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Handpiece Included", value: "H.30® Keyed Chuck (0–4 mm)" },
       { key: "Warranty", value: "2-Year Limited Warranty" },
     ],
-    images: [makeDarkPlaceholder("Foredom SR Series\nFlex Shaft Kit")],
+    images: ["/products/tool-flex-shaft.svg"],
   },
   {
     id: "durston-drm-c130-combination-rolling-mill",
@@ -690,7 +687,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Max Sheet Thickness", value: "6.0 mm" },
       { key: "Origin", value: "United Kingdom" },
     ],
-    images: [makeDarkPlaceholder("Durston DRM C130\nRolling Mill")],
+    images: ["/products/tool-rolling-mill.svg"],
   },
   {
     id: "glardon-vallorbe-swiss-needle-file-set",
@@ -710,7 +707,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Profiles Included", value: "12 Essential Bench Shapes" },
       { key: "Hardness", value: "65 HRC Chrome Steel" },
     ],
-    images: [makeDarkPlaceholder("Glardon Vallorbe\nSwiss File Set")],
+    images: ["/products/tool-swiss-files.svg"],
   },
   {
     id: "bonny-doon-20-ton-hydraulic-press",
@@ -730,7 +727,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Frame", value: "Heavy-Duty Welded Steel" },
       { key: "Origin", value: "USA" },
     ],
-    images: [makeDarkPlaceholder("Bonny Doon 20-Ton\nHydraulic Press")],
+    images: ["/products/tool-hydraulic-press.svg"],
   },
   {
     id: "orion-150s-pulse-arc-micro-welder",
@@ -750,7 +747,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Optics", value: "Auto-Darkening Stereo Microscope" },
       { key: "Shield Gas", value: "Argon Compatible" },
     ],
-    images: [makeDarkPlaceholder("Orion 150s\nMicro Welder")],
+    images: ["/products/tool-micro-welder.svg"],
   },
   {
     id: "busch-vanadium-steel-bur-set-24pc",
@@ -770,7 +767,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Quantity", value: "24 Burs in Beechwood Stand" },
       { key: "Material", value: "Tungsten-Vanadium Steel" },
     ],
-    images: [makeDarkPlaceholder("Busch German\nBur Assortment")],
+    images: ["/products/tool-burs-set.svg"],
   },
   {
     id: "lindstrom-rx-ergonomic-pliers-cutter-set",
@@ -790,7 +787,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Handles", value: "ESD-Safe Rounded Ergonomic Grips" },
       { key: "Origin", value: "Spain / Sweden" },
     ],
-    images: [makeDarkPlaceholder("Lindstrom RX\nPliers Set")],
+    images: ["/products/tool-pliers-set.svg"],
   },
   {
     id: "swanstrom-super-flush-disc-cutter-kit",
@@ -810,7 +807,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Steel Grade", value: "Hardened A2 Tool Steel" },
       { key: "Origin", value: "USA" },
     ],
-    images: [makeDarkPlaceholder("Swanstrom Master\nDisc Cutter")],
+    images: ["/products/tool-disc-cutter.svg"],
   },
   {
     id: "formlabs-form-4-jewelry-3d-printer-bundle",
@@ -830,7 +827,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Compatible Resins", value: "Castable Wax 40, High Temp, Model" },
       { key: "Build Volume", value: "200 × 125 × 210 mm" },
     ],
-    images: [makeDarkPlaceholder("Formlabs Form 4\nJewelry 3D Printer")],
+    images: ["/products/tool-3d-printer.svg"],
   },
   {
     id: "dedeco-sunburst-radial-polishing-kit",
@@ -850,7 +847,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Mandrels", value: "Includes 3/32 in. Screw Mandrels" },
       { key: "Pieces", value: "49-Piece Studio Kit" },
     ],
-    images: [makeDarkPlaceholder("Dedeco Sunburst\nPolishing Kit")],
+    images: ["/products/tool-polishing-kit.svg"],
   },
   {
     id: "neutec-j2r-vacuum-casting-machine",
@@ -870,7 +867,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Atmosphere", value: "Argon / Nitrogen Inert Gas" },
       { key: "Power", value: "220V Single Phase" },
     ],
-    images: [makeDarkPlaceholder("Neutec J-2R\nCasting Machine")],
+    images: ["/products/tool-casting-machine.svg"],
   },
   {
     id: "raytech-cmf-300-magnetic-finisher",
@@ -890,7 +887,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Timer", value: "0 – 60 Minute Auto Shutoff" },
       { key: "Media Included", value: "100g Stainless Steel Pins" },
     ],
-    images: [makeDarkPlaceholder("Raytech CMF-300\nMagnetic Finisher")],
+    images: ["/products/tool-magnetic-finisher.svg"],
   },
   {
     id: "sunshine-polishing-cloth-10-pack",
@@ -910,7 +907,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Safe For", value: "Gold, Silver, Platinum, Brass, Copper" },
       { key: "Origin", value: "Japan" },
     ],
-    images: [makeDarkPlaceholder("Sunshine Polishing\nCloths (10-Pack)")],
+    images: ["/products/tool-polishing-cloths.svg"],
   },
   {
     id: "thompson-lead-free-enamel-starter-kit",
@@ -930,7 +927,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Firing Temp", value: "760°C – 815°C (1400°F – 1500°F)" },
       { key: "Safety", value: "100% Lead-Free Formula" },
     ],
-    images: [makeDarkPlaceholder("Thompson Enamel\n24-Color Kit")],
+    images: ["/products/tool-enamel-kit.svg"],
   },
   {
     id: "presidium-gem-tester-ii-diamond-simulant",
@@ -950,7 +947,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Power", value: "AC Adapter or 2× AA Batteries" },
       { key: "Display", value: "Color-Coded Analog Meter" },
     ],
-    images: [makeDarkPlaceholder("Presidium Gem\nTester II")],
+    images: ["/products/tool-gem-tester.svg"],
   },
 
   // =========================================================================
@@ -974,7 +971,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Outer Sleeve", value: "Matte Black Two-Piece Packer Included" },
       { key: "Quantity", value: "12 Boxes" },
     ],
-    images: [makeDarkPlaceholder("Obsidian Velvet\nRing Boxes")],
+    images: ["/products/packaging-velvet-boxes.svg"],
   },
   {
     id: "glass-top-gemstone-parcel-display-tray",
@@ -994,7 +991,7 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Lid", value: "Snap-Clasp Glass Viewing Lid" },
       { key: "Use", value: "Countertop & Trade Show Ready" },
     ],
-    images: [makeDarkPlaceholder("24-Jar Gemstone\nDisplay Case")],
+    images: ["/products/packaging-gem-tray.svg"],
   },
   {
     id: "anti-tarnish-microfiber-jewelry-pouches-25pk",
@@ -1014,6 +1011,6 @@ export const CURATED_PRODUCTS: CatalogProduct[] = [
       { key: "Quantity", value: "25 Pouches" },
       { key: "Ideal For", value: "Chains, Bracelets, Rings & Earrings" },
     ],
-    images: [makeDarkPlaceholder("Anti-Tarnish\nJewelry Pouches")],
+    images: ["/products/packaging-suede-pouches.svg"],
   },
 ];
